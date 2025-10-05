@@ -103,12 +103,14 @@ body {
     font-size: 2rem;
     margin: 12px 0 4px 0;
     font-weight: 700;
+    text-align: center;
 }
 .slogan {
     font-size: 1.1rem;
     font-style: italic;
     color: #fbc02d;
     margin-bottom: 18px;
+    text-align: center;
 }
 .btn {
     display: inline-block;
@@ -427,4 +429,102 @@ body {
 }
 body {
     scroll-behavior: smooth;
+}
+
+/* Youth Images Styling */
+.youth-images-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin: 20px 0;
+    padding: 16px;
+}
+
+.youth-image-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 200px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.youth-image-wrapper:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.youth-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* Congress Images Styling */
+.congress-images-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    padding: 16px;
+    flex-wrap: wrap;
+}
+
+.congress-image-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 150px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.congress-image-wrapper:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.congress-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* Responsive design for youth images */
+@media (max-width: 700px) {
+    .youth-images-container {
+        flex-direction: row;
+        justify-content: center;
+        gap: 12px;
+        margin: 16px 0;
+        padding: 12px;
+    }
+    
+    .youth-image-wrapper {
+        max-width: 120px;
+    }
+    
+    .congress-images-container {
+        flex-direction: column;
+        gap: 16px;
+        margin: 16px 0;
+        padding: 12px;
+    }
+    
+    .congress-image-wrapper {
+        max-width: 180px;
+    }
 }
