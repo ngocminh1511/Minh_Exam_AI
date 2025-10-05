@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chào Mừng Đại Hội Đảng Bộ Thành Phố Đà Nẵng Lần Thứ I - Doan Ngoc Minh</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+      // Đợi DOM tải xong rồi mới chạy script
+      document.addEventListener('DOMContentLoaded', function() {
+          const audio = document.getElementById('background-music');
+          const playlist = [
+              'mp3/Đà Nẵng - Trái tim phía mặt trời.mp3',
+              'mp3/Ngày mới lên, nắng mai gọi khẽ.mp3'
+          ];
+          let currentTrack = 0;
+      
+          // Kiểm tra xem audio element có tồn tại không
+          if (!audio) {
+              console.log("Không tìm thấy element audio!");
+              return;
+          }
+      
+          // Bật tiếng sau click đầu tiên
+          document.addEventListener('click', function() {
+              if (audio) {
+                  audio.muted = false;
+                  audio.play().catch(function(error) {
+                      console.log("Lỗi phát nhạc: ", error);
+                  });
+              }
+          }, { once: true });
+      
+          // Chuyển bài khi bài hiện tại kết thúc
+          audio.addEventListener('ended', function() {
+              currentTrack = (currentTrack + 1) % playlist.length;
+              audio.src = playlist[currentTrack];
+              audio.play().catch(function(error) {
+                  console.log("Lỗi phát nhạc: ", error);
+              });
+          });
+      });
+  </script>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    <div class="music-player">
+      <audio id="background-music" muted loop>
+          <source src="mp3/Đà Nẵng - Trái tim phía mặt trời.mp3" type="audio/mpeg">
+          Trình duyệt của bạn không hỗ trợ thẻ audio.
+      </audio>
+  </div>
+    <div class="profile-wrapper">
+        <nav class="navbar">
+            <button class="navbar-toggle" aria-label="Menu" onclick="toggleMenu()">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <ul id="navbar-menu">
+                <li><a href="#welcome">Lời Chào Mừng</a></li>
+                <li><a href="#congress">Giới Thiệu Đại Hội</a></li>
+                <li><a href="#youth">Vai Trò Thanh Niên</a></li>
+                <li><a href="#goals">Mục Tiêu Phát Triển</a></li>
+                <li><a href="#action">Lời Kêu Gọi</a></li>
+            </ul>
+        </nav>
+        <div class="container">
+      <aside class="sidebar">
+                <div class="avatar-container">
+                    <img src="images/logo_doan.png" alt="Avatar" class="avatar">
+                </div>
+                <h1 class="name">Đoàn Thanh niên cộng sản Hồ Chí Minh thành phố Đà Nẵng</h1>
+                <p class="slogan">"Đoàn viên TNCS Hồ Chí Minh - Xung kích vì cộng đồng"</p>
+                <div class="vn-sidebar-block">
+                  <div class="flag-vn">
+                    <svg class="star-vn" viewBox="0 0 100 100">
+                      <polygon points="50,10 61,38 90,38 66,58 76,86 50,68 24,86 34,58 10,38 39,38" fill="#fbc02d" stroke="gold" stroke-width="2"/>
+                    </svg>
+                  </div>
+                  <div class="vn-text">CHÀO MỪNG ĐẠI HỘI ĐẢNG BỘ ĐÀ NẴNG</div>
+                </div>
+            </aside>
+            <main class="main-content">
+                <section id="welcome" class="section welcome">
+                    <h2>Lời Chào Mừng</h2>
+                    <div class="welcome-content">
+                        <p class="greeting">Kính thưa các đồng chí lãnh đạo, các đại biểu và toàn thể nhân dân thành phố Đà Nẵng!</p>
+                        
+                        <p>Chào mừng Đại hội Đại biểu Đảng bộ Thành phố Đà Nẵng lần thứ I, nhiệm kỳ 2025-2030 – sự kiện chính trị trọng đại, đánh dấu bước ngoặt phát triển của thành phố đáng sống! Với chủ đề <strong>"Đoàn kết - Dân chủ - Kỷ cương - Sáng tạo - Phát triển"</strong>, Đại hội là ngọn lửa khơi dậy khát vọng vươn lên, xây dựng Đà Nẵng trở thành đô thị hiện đại, trung tâm kinh tế - văn hóa của cả nước.</p>
+                        
+                        <p>Là một đoàn viên thanh niên, tôi tự hào giới thiệu sản phẩm tuyên truyền – bài hát <strong>"Khát Vọng Đà Nẵng"</strong>, gửi gắm tâm huyết và niềm tin vào tương lai tươi sáng của thành phố!</p>
+                        
+                        <div class="highlight-box">
+                            <h3>🎵 Sản Phẩm Tuyên Truyền</h3>
+                            <p>Bài hát "Khát Vọng Đà Nẵng" - Gửi gắm tâm huyết và niềm tin vào tương lai tươi sáng của thành phố!</p>
+                        </div>
+                    </div>
+                </section>
+                <section id="congress" class="section congress">
+                    <h2>Giới Thiệu Về Đại Hội</h2>
+                    <div class="congress-info">
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <h3>📅 Thời gian và địa điểm</h3>
+                                <p>Diễn ra từ <strong>16-18/9/2025</strong> tại <strong>Trường Chính trị Thành phố Đà Nẵng</strong></p>
+                            </div>
+                            <div class="info-item">
+                                <h3>👥 Quy mô</h3>
+                                <p><strong>450 đại biểu</strong>, đại diện cho <strong>139.534 đảng viên</strong> toàn thành phố</p>
+                            </div>
+                        </div>
+                        
+                        <div class="main-tasks">
+                            <h3>🎯 Nhiệm vụ chính</h3>
+                            <ul>
+                                <li>Thông qua Nghị quyết Đại hội, định hướng phát triển Đà Nẵng đến năm 2030, tầm nhìn 2045</li>
+                                <li>Bầu Ban Chấp hành Đảng bộ (75 ủy viên) và Ban Thường vụ (23 đồng chí)</li>
+                                <li>Đề ra 3 đột phá chiến lược: Tháo gỡ điểm nghẽn, khơi thông nguồn lực, phát triển khoa học - công nghệ và đổi mới sáng tạo</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="historical-significance">
+                            <h3>🏛️ Ý nghĩa lịch sử</h3>
+                            <p>Kỷ niệm gần 30 năm chia tách từ Quảng Nam, Đà Nẵng bước vào giai đoạn mới với vai trò cực tăng trưởng quốc gia, trung tâm khoa học công nghệ và giao thông quốc tế.</p>
+                        </div>
+                    </div>
+                </section>
+                <section id="youth" class="section youth">
+                    <h2>Ý Nghĩa Của Đại Hội Đối Với Thanh Niên</h2>
+                    <div class="youth-content">
+                        <div class="youth-intro">
+                            <p>Đại hội là cơ hội để tuổi trẻ Đà Nẵng khẳng định vai trò tiên phong, sáng tạo trong thực hiện Nghị quyết, góp phần xây dựng thành phố giàu đẹp, văn minh.</p>
+                        </div>
+                        
+                        <div class="youth-direction">
+                            <h3>🎯 Định hướng tương lai</h3>
+                            <p>Thanh niên là lực lượng nòng cốt trong phát triển kinh tế số, đô thị thông minh, và bảo tồn bản sắc văn hóa.</p>
+                        </div>
+                        
+                        <div class="youth-actions">
+                            <h3>⚡ Xung kích hành động</h3>
+                            <p>Đoàn TNCS Hồ Chí Minh cam kết:</p>
+                            <ul>
+                                <li>Tổ chức các phong trào tuyên truyền như "Thanh niên làm theo lời Bác", "Xung kích vì cộng đồng"</li>
+                                <li>Tham gia xây dựng chính quyền số, hỗ trợ người dân tiếp cận dịch vụ công trực tuyến</li>
+                                <li>Góp phần lan tỏa không khí Đại hội qua các sản phẩm văn hóa, nghệ thuật như bài hát, video clip, tranh cổ động</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="youth-unity">
+                            <h3>🤝 Tinh thần đoàn kết</h3>
+                            <p>Thanh niên Đà Nẵng cùng toàn dân thực hiện phương châm <strong>"Đoàn kết - Dân chủ - Kỷ cương - Sáng tạo - Phát triển"</strong>, biến khát vọng thành hành động cụ thể.</p>
+                        </div>
+                    </div>
+                </section>
+                <section id="goals" class="section goals">
+                    <h2>Mục Tiêu Phát Triển Đà Nẵng (2025-2030)</h2>
+                    <div class="goals-content">
+                        <div class="vision-statement">
+                            <p>Đại hội đề ra tầm nhìn đưa Đà Nẵng trở thành <strong>đô thị thông minh, trung tâm kinh tế - văn hóa - khoa học công nghệ của Việt Nam</strong> vào năm 2030, với các mục tiêu nổi bật:</p>
+                        </div>
+                        
+                        <div class="goals-grid">
+                            <div class="goal-category">
+                                <h3>💰 Kinh tế</h3>
+                                <ul>
+                                    <li>Tăng trưởng GRDP bình quân <strong>11%/năm</strong></li>
+                                    <li>Kinh tế số chiếm <strong>40% GRDP</strong></li>
+                                    <li>GRDP bình quân đầu người đạt <strong>8.500 USD</strong></li>
+                                </ul>
+                            </div>
+                            
+                            <div class="goal-category">
+                                <h3>🏥 Xã hội</h3>
+                                <ul>
+                                    <li>Phát triển nhà ở xã hội, y tế, giáo dục toàn diện</li>
+                                    <li>Xây dựng chính quyền số, cung cấp <strong>100% dịch vụ công trực tuyến</strong></li>
+                                </ul>
+                            </div>
+                            
+                            <div class="goal-category">
+                                <h3>🌱 Văn hóa - Môi trường</h3>
+                                <ul>
+                                    <li>Bảo tồn bản sắc văn hóa miền Trung, phát triển du lịch bền vững</li>
+                                    <li>Đảm bảo môi trường xanh - sạch - đẹp, giảm ô nhiễm sông Hàn và bờ biển</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="goal-category">
+                                <h3>🏛️ Chính trị</h3>
+                                <ul>
+                                    <li>Xây dựng Đảng trong sạch, vững mạnh từ cơ sở</li>
+                                    <li>Tăng cường dân chủ, giám sát, chống tham nhũng, suy thoái</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section id="action" class="section action">
+                    <h2>Lời Kêu Gọi Hành Động</h2>
+                    <div class="action-content">
+                        <div class="call-to-action">
+                            <h3>Tuổi trẻ Đà Nẵng thân mến!</h3>
+                            <p>Đại hội Đại biểu Đảng bộ Thành phố lần thứ I là cơ hội để chúng ta cùng chung tay xây dựng tương lai. Hãy:</p>
+                        </div>
+                        
+                        <div class="action-steps">
+                            <div class="action-step">
+                                <h4>📢 Hưởng ứng</h4>
+                                <p>Tham gia các phong trào tuyên truyền của Đoàn TNCS Hồ Chí Minh</p>
+                            </div>
+                            
+                            <div class="action-step">
+                                <h4>📱 Chia sẻ</h4>
+                                <p>Lan tỏa bài hát <strong>"Khát Vọng Đà Nẵng"</strong> trên mạng xã hội, góp phần đưa thông điệp Đại hội đến mọi người</p>
+                            </div>
+                            
+                            <div class="action-step">
+                                <h4>💪 Hành động</h4>
+                                <p>Đóng góp ý kiến, sáng kiến để xây dựng Đà Nẵng văn minh, hiện đại</p>
+                            </div>
+                        </div>
+                        
+                        <div class="inspiration-message">
+                            <p><strong>Hãy cùng tôi biến khát vọng thành hiện thực, để Đà Nẵng mãi là thành phố đáng sống, đáng tự hào!</strong></p>
+                        </div>
+                        
+                        <div class="contact-info">
+                            <h4>📞 Liên hệ</h4>
+                            <p>Gửi ý kiến đóng góp qua <a href="mailto:doanngocminh1511@gmail.com">doanngocminh1511@gmail.com</a> hoặc fanpage Đoàn TNCS Hồ Chí Minh Đà Nẵng</p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    <script>
+      function toggleMenu() {
+        var menu = document.getElementById('navbar-menu');
+        menu.classList.toggle('show');
+      }
+      function toggleVN() {
+        var vn = document.getElementById('vn-container');
+        vn.style.display = (vn.style.display === 'none' || vn.style.display === '') ? 'block' : 'none';
+      }
+      // Hiệu ứng Quốc khánh 2/9: pháo hoa, cờ, chữ chúc mừng
+      const canvas = document.getElementById("canvas");
+      const ctx = canvas.getContext("2d");
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        W = canvas.width;
+        H = canvas.height;
+      }
+      let W = window.innerWidth, H = window.innerHeight;
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+      let lightAngle = 0;
+      let stars = [];
+      for (let i = 0; i < 150; i++) {
+        stars.push({
+          x: Math.random() * W,
+          y: (Math.random() * H) / 2,
+          r: Math.random() * 2 + 0.5,
+          alpha: Math.random(),
+        });
+      }
+      function drawSky() {
+        stars.forEach((s) => {
+          s.alpha += (Math.random() - 0.5) * 0.05;
+          if (s.alpha < 0) s.alpha = 0.1;
+          if (s.alpha > 1) s.alpha = 1;
+          ctx.globalAlpha = s.alpha;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = "white";
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        });
+        lightAngle += 0.01;
+        let gradient = ctx.createLinearGradient(0, 0, W, 0);
+        gradient.addColorStop(0, `rgba(255,255,200,${0.1 + Math.sin(lightAngle) * 0.1})`);
+        gradient.addColorStop(1, "transparent");
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, W, H);
+      }
+      let fireworks = [];
+      class Firework {
+        constructor() {
+          this.x = Math.random() * W;
+          this.y = H;
+          this.tx = Math.random() * W;
+          this.ty = (Math.random() * H) / 2;
+          this.color = ["#d32f2f", "#fbc02d", "#ffcc00", "#ff4444", "#ffee00", "#ff8800", "#ffffff", "#00ffff"][Math.floor(Math.random() * 8)];
+          this.history = [];
+          this.exploded = false;
+          this.particles = [];
+        }
+        update() {
+          if (!this.exploded) {
+            let dx = this.tx - this.x;
+            let dy = this.ty - this.y;
+            this.x += dx * 0.05;
+            this.y += dy * 0.05;
+            this.history.push({ x: this.x, y: this.y });
+            if (this.history.length > 30) this.history.shift();
+            if (Math.abs(dx) < 3 && Math.abs(dy) < 3) {
+              this.exploded = true;
+              for (let i = 0; i < 120; i++)
+                this.particles.push(new Particle(this.x, this.y, this.color));
+            }
+          } else {
+            this.particles.forEach((p) => p.update());
+            this.particles = this.particles.filter((p) => p.alpha > 0);
+          }
+        }
+        draw() {
+          if (!this.exploded) {
+            for (let i = 0; i < this.history.length; i++) {
+              ctx.globalAlpha = i / this.history.length;
+              ctx.fillStyle = this.color;
+              ctx.beginPath();
+              ctx.arc(this.history[i].x, this.history[i].y, 2, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.globalAlpha = 2;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, 4, 0, Math.PI * 2);
+            ctx.fillStyle = this.color;
+            ctx.fill();
+          } else {
+            this.particles.forEach((p) => p.draw());
+          }
+        }
+      }
+      class Particle {
+        constructor(x, y, color) {
+          this.x = x;
+          this.y = y;
+          this.color = color;
+          this.angle = Math.random() * Math.PI * 2;
+          this.speed = Math.random() * 7 + 3;
+          this.alpha = 1;
+          this.gravity = 0.05;
+          this.flash = Math.random() > 0.9;
+        }
+        update() {
+          this.x += Math.cos(this.angle) * this.speed;
+          this.y += Math.sin(this.angle) * this.speed + this.gravity;
+          this.speed *= 0.93;
+          this.alpha -= 0.012;
+        }
+        draw() {
+          ctx.globalAlpha = this.alpha;
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.flash ? 4 : 2.5, 0, Math.PI * 2);
+          ctx.fillStyle = this.flash ? "white" : this.color;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+      }
+      function loop() {
+        ctx.fillStyle = "rgba(0,0,0,0.3)";
+        ctx.fillRect(0, 0, W, H);
+        drawSky();
+        if (Math.random() < 0.05) fireworks.push(new Firework());
+        fireworks.forEach((f) => {
+          f.update();
+          f.draw();
+        });
+        fireworks = fireworks.filter((f) => !f.exploded || f.particles.length > 0);
+        requestAnimationFrame(loop);
+      }
+      loop();
+    </script>
+</body>
+</html>
